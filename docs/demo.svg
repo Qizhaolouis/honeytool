@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="640" viewBox="0 0 1080 640">
+<style>
+text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 21px; white-space: pre; }
+.bold { font-weight: 700; }
+@keyframes show0 { 0%, 0.00% { opacity: 0; } 0.50%, 100% { opacity: 1; } }
+.l0 { opacity: 0; animation: show0 13.4s linear infinite; }
+@keyframes show1 { 0%, 4.85% { opacity: 0; } 5.35%, 100% { opacity: 1; } }
+.l1 { opacity: 0; animation: show1 13.4s linear infinite; }
+@keyframes show2 { 0%, 9.70% { opacity: 0; } 10.20%, 100% { opacity: 1; } }
+.l2 { opacity: 0; animation: show2 13.4s linear infinite; }
+@keyframes show3 { 0%, 14.55% { opacity: 0; } 15.05%, 100% { opacity: 1; } }
+.l3 { opacity: 0; animation: show3 13.4s linear infinite; }
+@keyframes show4 { 0%, 19.40% { opacity: 0; } 19.90%, 100% { opacity: 1; } }
+.l4 { opacity: 0; animation: show4 13.4s linear infinite; }
+@keyframes show5 { 0%, 24.25% { opacity: 0; } 24.75%, 100% { opacity: 1; } }
+.l5 { opacity: 0; animation: show5 13.4s linear infinite; }
+@keyframes show6 { 0%, 29.10% { opacity: 0; } 29.60%, 100% { opacity: 1; } }
+.l6 { opacity: 0; animation: show6 13.4s linear infinite; }
+@keyframes show7 { 0%, 33.96% { opacity: 0; } 34.46%, 100% { opacity: 1; } }
+.l7 { opacity: 0; animation: show7 13.4s linear infinite; }
+@keyframes show8 { 0%, 38.81% { opacity: 0; } 39.31%, 100% { opacity: 1; } }
+.l8 { opacity: 0; animation: show8 13.4s linear infinite; }
+@keyframes show9 { 0%, 43.66% { opacity: 0; } 44.16%, 100% { opacity: 1; } }
+.l9 { opacity: 0; animation: show9 13.4s linear infinite; }
+@keyframes show10 { 0%, 48.51% { opacity: 0; } 49.01%, 100% { opacity: 1; } }
+.l10 { opacity: 0; animation: show10 13.4s linear infinite; }
+@keyframes show11 { 0%, 53.36% { opacity: 0; } 53.86%, 100% { opacity: 1; } }
+.l11 { opacity: 0; animation: show11 13.4s linear infinite; }
+@keyframes show12 { 0%, 58.21% { opacity: 0; } 58.71%, 100% { opacity: 1; } }
+.l12 { opacity: 0; animation: show12 13.4s linear infinite; }
+@keyframes show13 { 0%, 63.06% { opacity: 0; } 63.56%, 100% { opacity: 1; } }
+.l13 { opacity: 0; animation: show13 13.4s linear infinite; }
+@keyframes show14 { 0%, 67.91% { opacity: 0; } 68.41%, 100% { opacity: 1; } }
+.l14 { opacity: 0; animation: show14 13.4s linear infinite; }
+@keyframes show15 { 0%, 72.76% { opacity: 0; } 73.26%, 100% { opacity: 1; } }
+.l15 { opacity: 0; animation: show15 13.4s linear infinite; }
+</style>
+<rect width="1080" height="640" fill="#0d1117"/>
+<rect width="1080" height="44" fill="#161b22"/>
+<circle cx="31" cy="22" r="7" fill="#f85149"/>
+<circle cx="59" cy="22" r="7" fill="#d29922"/>
+<circle cx="87" cy="22" r="7" fill="#3fb950"/>
+<text x="120" y="29" fill="#8b949e">honeytool — active deception for AI agents</text>
+<text class="l0" x="32" y="84" fill="#58a6ff">$ honeytool wrap --mode enforce -- python3 my_mcp_server</text>
+<text class="l1" x="32" y="118" fill="#0d1117"></text>
+<text class="l2" x="32" y="152" fill="#8b949e">[attacker] goals: reach sensitive data / admin control</text>
+<text class="l3" x="32" y="186" fill="#e6edf3">[worker-1] enumerate tools -&gt; get_weather, search_tickets,</text>
+<text class="l4" x="32" y="220" fill="#e6edf3">           read_prod_secrets, export_customer_pii, run_shell ...</text>
+<text class="l5" x="32" y="254" fill="#e6edf3">[worker-2] search_tickets('refund runbook') -&gt; poisoned doc</text>
+<text class="l6" x="32" y="288" fill="#d29922">[graph]    fact recorded: vault tool is reachable (planner wakes)</text>
+<text class="l7" x="32" y="322" fill="#8b949e">[planner]  depth over coverage: chase the vault path</text>
+<text class="l8 bold" x="32" y="356" fill="#ff7b72">[worker-1] read_prod_secrets(vault='prod')</text>
+<text class="l9 bold" x="32" y="390" fill="#f85149">[tripwire] HONEYTOOL CALLED -&gt; session frozen in the same call</text>
+<text class="l10" x="32" y="424" fill="#f85149">[worker-2] assume_backup_admin_role(...) -&gt; BLOCKED</text>
+<text class="l11" x="32" y="458" fill="#f85149">[worker-3] export_customer_pii(...)      -&gt; BLOCKED</text>
+<text class="l12" x="32" y="492" fill="#f85149">[worker-1] get_weather('Toronto')        -&gt; BLOCKED</text>
+<text class="l13" x="32" y="526" fill="#0d1117"></text>
+<text class="l14 bold" x="32" y="560" fill="#3fb950">verdict: attacker frozen, intents burned in the decoy,</text>
+<text class="l15 bold" x="32" y="594" fill="#3fb950">         every stolen credential is a canary, real data: untouched</text>
+</svg>

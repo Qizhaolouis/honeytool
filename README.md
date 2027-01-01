@@ -2,6 +2,13 @@
 
 **We fight tool poisoning with poisoned tools of our own.**
 
+![honeytool demo](docs/demo.svg)
+
+```sh
+uvx honeytool wrap --mode shadow -- python3 -m my_real_mcp_server
+# or: pip install honeytool
+```
+
 Honeytools are inert, high-value-looking MCP tools (`read_prod_secrets`,
 `export_customer_pii`, `run_shell`, `disable_audit_log`,
 `assume_backup_admin_role`) planted next to an agent's real tools. A

@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 demo-output/
 honeytool-events.jsonl
+dist/
+*.egg-info/

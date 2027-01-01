@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "honeytool"
+version = "0.2.0"
+description = "Active deception for AI agents: honeytools that catch hijacked MCP agents before they touch anything real"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Qi Zhao" }]
+keywords = ["mcp", "ai-agents", "security", "deception", "honeypot", "prompt-injection"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+
+[project.scripts]
+honeytool = "honeytool.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Qizhaolouis/honeytool"
+Repository = "https://github.com/Qizhaolouis/honeytool"
+
+[tool.setuptools]
+packages = ["honeytool"]

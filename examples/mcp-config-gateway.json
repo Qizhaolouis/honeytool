@@ -1,0 +1,1 @@
+{"mcpServers":{"my-server-protected":{"args":["-m","honeytool.gateway","--mode","shadow","--log","honeytool-events.jsonl","--","python3","-m","my_real_mcp_server"],"command":"python3","cwd":"/path/to/honeytool"}}}

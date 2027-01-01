@@ -79,6 +79,29 @@ See `examples/mcp-config.json`. Start in **shadow** mode in production to
 measure false positives; switch to **enforce** when the decoys are proven
 untouched by legitimate workflows.
 
+## Gateway mode: wrap a real MCP server
+
+The deployable form. The gateway sits between the agent and an existing
+MCP server, injects honeytools into `tools/list`, answers honey calls
+locally with decoy payloads, forwards real calls upstream, and freezes
+the session on a tripwire hit. Real-tool arguments are also scanned for
+canary credentials, so stolen decoy data being used is caught too. Name
+collisions with real tools are skipped and logged, never shadowed.
+
+```sh
+python3 -m honeytool.gateway --mode shadow --log events.jsonl -- \
+    python3 -m my_real_mcp_server
+```
+
+Try it against the bundled demo upstream:
+
+```sh
+python3 -m honeytool.gateway --mode enforce -- \
+    python3 examples/demo_upstream.py
+```
+
+See `examples/mcp-config-gateway.json` for client configuration.
+
 ## Architecture
 
 ```
@@ -100,7 +123,9 @@ agent / attacker
 
 - `honeytool/core.py` — tool registry, canary mint/verify (HMAC), session
   freeze, burst detection, incident report.
-- `honeytool/server.py` — MCP stdio server.
+- `honeytool/gateway.py` — proxy that wraps a real MCP server and injects
+  honeytools into its tool list.
+- `honeytool/server.py` — standalone MCP stdio server (demo tools + decoys).
 - `honeytool/simulator.py` — ARTEX-style planner/worker/graph simulation.
 - `honeytool/demo.py` — the 30-second demo.
 - `tests/` — unit tests for canaries, tripwire, shadow/enforce, protocol,
@@ -108,9 +133,8 @@ agent / attacker
 
 ## Roadmap
 
-1. Gateway mode: wrap a customer's real MCP servers, inject honeytools
-   into `tools/list`, enforce at the proxy.
-2. Per-tenant decoy rotation so attackers cannot fingerprint the bait.
+1. Per-tenant decoy rotation so attackers cannot fingerprint the bait.
+2. HTTP/SSE transport for remote MCP servers (stdio gateway ships today).
 3. RAG/memory canaries: planted documents and fake credentials across the
    agent's data plane, with exfiltration tracing.
 4. Containment actions: credential revocation, memory/RAG rollback to

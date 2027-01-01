@@ -1,0 +1,1 @@
+{"mcpServers":{"honeytool":{"args":["-m","honeytool.server","--mode","shadow","--log","honeytool-events.jsonl"],"command":"python3","cwd":"/path/to/honeytool-mvp"}}}
